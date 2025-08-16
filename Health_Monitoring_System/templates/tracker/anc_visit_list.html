@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 60px auto;
+        padding: 20px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        padding: 2rem;
+    }
+
+    h2 {
+        font-weight: 700;
+        color: #1e3c72;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 8px 16px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        border-radius: 20px;
+        text-decoration: none;
+        margin: 2px;
+        transition: 0.3s ease;
+    }
+
+    .btn-add {
+        background-color: #1e3c72;
+        color: white;
+    }
+
+    .btn-add:hover {
+        background-color: #16305c;
+    }
+
+    .btn-info {
+        background-color: #17a2b8;
+        color: white;
+    }
+
+    .btn-info:hover {
+        background-color: #138496;
+    }
+
+    .btn-warning {
+        background-color: #ffc107;
+        color: black;
+    }
+
+    .btn-warning:hover {
+        background-color: #e0a800;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    .btn-danger:hover {
+        background-color: #c82333;
+    }
+
+    .table thead th {
+        background-color: #1e3c72;
+        color: #fff;
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    .table tbody td {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f1f6fb;
+    }
+
+    .no-records {
+        text-align: center;
+        font-style: italic;
+        color: #777;
+        padding: 1rem 0;
+    }
+
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .top-right {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 1rem;
+    }
+</style>
+
+<div class="container">
+    <div class="card">
+        <h2>ANC Visit Records</h2>
+
+        <div class="top-right">
+            <a href="{% url 'tracker:anc_visit_create' %}" class="btn btn-add">+ Add ANC Visit</a>
+        </div>
+
+        {% if visits %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Mother</th>
+                        <th>Visit Date</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for visit in visits %}
+                    <tr>
+                        <td>{{ visit.pregnancy.mother.username }}</td>
+                        <td>{{ visit.visit_date }}</td>
+                        <td>{{ visit.get_status_display }}</td>
+                        <td>{{ visit.notes|default:"-" }}</td>
+                        <td class="action-buttons">
+                            <a href="{% url 'tracker:anc_visit_detail' visit.pk %}" class="btn btn-info btn-sm">View</a>
+                            <a href="{% url 'tracker:anc_visit_update' visit.pk %}" class="btn btn-warning btn-sm">Edit</a>
+                            <a href="{% url 'tracker:anc_visit_delete' visit.pk %}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this visit?')">Delete</a>
+                            <a href="{% url 'tracker:medical_record_create' visit.id %}" class="btn btn-add btn-sm">+ Medical Record</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="no-records">No ANC visits found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

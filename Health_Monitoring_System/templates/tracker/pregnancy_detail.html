@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Pregnancy Details</h2>
+    <div class="card p-4 mt-3">
+        <p><strong>Mother:</strong> {{ pregnancy.mother.username }}</p>
+        <p><strong>LMP:</strong> {{ pregnancy.lmp }}</p>
+        <p><strong>EDD:</strong> {{ pregnancy.edd }}</p>
+        <p><strong>Parity:</strong> {{ pregnancy.parity }}</p>
+        <a href="{% url 'tracker:pregnancy_list' %}" class="btn btn-secondary mt-3">Back to List</a>
+    </div>
+</div>
+{% endblock %}

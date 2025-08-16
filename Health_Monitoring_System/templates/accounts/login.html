@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+body {
+    background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+    min-height: 100vh;
+}
+.login-card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(42,82,152,0.10);
+    padding: 2.5rem 2rem 2rem 2rem;
+    max-width: 430px;
+    width: 100%;
+    margin: 3.5rem auto 2rem auto;
+    position: relative;
+    z-index: 2;
+}
+.login-card .icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+}
+.login-card .icon img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(42,82,152,0.10);
+    background: #e0eafc;
+    padding: 8px;
+}
+.login-card h2 {
+    color: #2a5298;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+.login-card .welcome {
+    text-align: center;
+    color: #1e3c72;
+    font-size: 1.08rem;
+    margin-bottom: 1.5rem;
+}
+.login-card form label {
+    font-weight: 500;
+    color: #1e3c72;
+}
+.login-card form input {
+    width: 100%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid #bfc9d9;
+    margin-bottom: 1.1rem;
+    font-size: 1rem;
+    background: #f7fafc;
+    transition: border-color 0.2s;
+}
+.login-card form input:focus {
+    border-color: #2a5298;
+    outline: none;
+    background: #e0eafc;
+}
+.login-card button[type="submit"] {
+    width: 100%;
+    background: linear-gradient(90deg, #2a5298 0%, #1e3c72 100%);
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 0.7rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 8px rgba(42,82,152,0.10);
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+}
+.login-card button[type="submit"]:hover {
+    background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+}
+.login-card .register-link {
+    text-align: center;
+    margin-top: 1.3rem;
+    font-size: 1.02rem;
+}
+.login-card .register-link a {
+    color: #2a5298;
+    font-weight: 500;
+    text-decoration: underline;
+    transition: color 0.2s;
+}
+.login-card .register-link a:hover {
+    color: #ffd700;
+}
+.login-card button[type="submit"] {
+    cursor: pointer;
+}
+</style>
+<div class="login-card">
+    <div class="icon">
+        <img src="{% static 'images/baby.png' %}" alt="Login Icon">
+    </div>
+    <h2>Login</h2>
+    <div class="welcome">
+        Welcome back! Please enter your credentials to access your account.
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div>
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <div style="color: #d9534f; font-size: 0.95em;">{{ field.errors|striptags }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit">Login</button>
+    </form>
+    <div class="register-link">
+        Don't have an account?
+        <a href="{% url 'accounts:register' %}">Register here</a>
+    </div>
+</div>
+{% endblock %}

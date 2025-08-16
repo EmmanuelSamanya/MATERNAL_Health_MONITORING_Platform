@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+        margin-top: 50px;
+        max-width: 1000px;
+    }
+
+    .card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    h2 {
+        color: #1e3c72;
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: center;
+    }
+
+    thead {
+        background-color: #1e3c72;
+        color: white;
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .no-records {
+        text-align: center;
+        color: #999;
+        font-style: italic;
+        margin-top: 1rem;
+    }
+</style>
+
+<div class="container">
+    <div class="card">
+        <h2>Delivery Records</h2>
+        {% if deliveries %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Mother</th>
+                    <th>Delivery Date</th>
+                    <th>Delivery Type</th>
+                    <th>Complications</th>
+                    <th>Outcome</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for delivery in deliveries %}
+                <tr>
+                    <td>{{ delivery.visit.pregnancy.mother.username }}</td>
+                    <td>{{ delivery.delivery_date }}</td>
+                    <td>{{ delivery.delivery_type }}</td>
+                    <td>{{ delivery.complications|default:"-" }}</td>
+                    <td>{{ delivery.outcome }}</td>
+                    <td>{{ delivery.notes|default:"-" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="no-records">No delivery records found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

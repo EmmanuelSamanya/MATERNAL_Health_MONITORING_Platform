@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card p-4">
+        <h2>Delete ANC Visit</h2>
+        <p>Are you sure you want to delete the ANC visit for <strong>{{ visit.pregnancy.mother.username }}</strong> on <strong>{{ visit.visit_date }}</strong>?</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'tracker:anc_visit_list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

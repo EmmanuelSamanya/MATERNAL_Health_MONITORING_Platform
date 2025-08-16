@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+body {
+    background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+    min-height: 100vh;
+}
+.profile-card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(42,82,152,0.10);
+    padding: 2.5rem 2rem 2rem 2rem;
+    max-width: 430px;
+    width: 100%;
+    margin: 3.5rem auto 2rem auto;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+.profile-card h2 {
+    color: #2a5298;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+.profile-card .profile-info {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+.profile-card .profile-info p {
+    font-size: 1.08rem;
+    color: #1e3c72;
+    margin-bottom: 0.7rem;
+}
+.profile-card .logout-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #2a5298 0%, #1e3c72 100%);
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 0.7rem 2.2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 8px rgba(42,82,152,0.10);
+    transition: background 0.2s;
+    text-decoration: none;
+    margin-top: 1rem;
+}
+.profile-card .logout-btn:hover {
+    background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+    color: #ffd700;
+    text-decoration: none;
+}
+.profile-image-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #e0eafc, #cfdef3); /* soft background */
+    padding: 15px;
+    border-radius: 50%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.profile-image-wrapper img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #ffffff; /* fallback background */
+    border: 3px solid #2a5298; /* visible border */
+    box-shadow: 0 2px 8px rgba(42,82,152,0.15);
+}
+
+</style>
+<div class="profile-card">
+    {% if user.profile_image %}
+    <div class="profile-image-wrapper">
+        <img src="{{ user.profile_image.url }}" alt="Profile Image">
+    </div>
+    {% endif %}
+
+    <h2>Your Profile</h2>
+    <div class="profile-info">
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Phone:</strong> {{ user.phone }}</p>
+        <p><strong>Location:</strong> {{ user.location }}</p>
+        <p><strong>Role:</strong> {{ user.get_role_display }}</p>
+    </div>
+    <a href="{% url 'accounts:logout' %}" class="logout-btn">Logout</a>
+</div>
+{% endblock %}

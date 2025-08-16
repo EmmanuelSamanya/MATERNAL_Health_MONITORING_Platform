@@ -1,0 +1,150 @@
+{% load static %}
+<style>
+/* Header styles */
+.navbar-system {
+    background: #1e3c72;
+    box-shadow: 0 4px 16px rgba(42,82,152,0.10);
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    border-bottom: 3px solid #ffd70044;
+}
+.navbar-system .logo-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.navbar-system .logo-title img {
+    height: 44px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(42,82,152,0.13);
+    padding: 3px;
+}
+.navbar-system .system-title {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    font-family: 'Segoe UI Semibold', Arial, sans-serif;
+}
+.navbar-system .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+.navbar-system .nav-link {
+    color: #e0eafc;
+    font-weight: 600;
+    font-size: 1.08rem;
+    border-radius: 22px;
+    padding: 0.5rem 1.4rem;
+    position: relative;
+    text-decoration: none;
+    transition: color 0.2s, background 0.2s, box-shadow 0.2s;
+    background: transparent;
+    box-shadow: none;
+}
+.navbar-system .nav-link:hover, .navbar-system .nav-link.active {
+    color: #ffd700;
+    background: #233e7b;
+    box-shadow: 0 2px 8px #233e7b33;
+    text-decoration: none;
+}
+@media (max-width: 900px) {
+    .navbar-system {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0 1rem;
+    }
+    .navbar-system .nav-links {
+        margin-top: 0.7rem;
+        gap: 0.7rem;
+    }
+}
+.navbar-system .dropdown {
+    position: relative;
+}
+
+.navbar-system .dropdown-toggle {
+    color: #e0eafc;
+    font-weight: 600;
+    font-size: 1.08rem;
+    padding: 0.5rem 1.4rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.navbar-system .dropdown-toggle:hover,
+.navbar-system .dropdown-toggle:focus {
+    color: #ffd700;
+    background: #233e7b;
+    box-shadow: 0 2px 8px #233e7b33;
+}
+
+.navbar-system .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #1e3c72;
+    min-width: 200px;
+    padding: 0.5rem 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: none;
+    z-index: 10;
+}
+
+.navbar-system .dropdown-menu a {
+    color: #e0eafc;
+    padding: 0.5rem 1.5rem;
+    display: block;
+    text-decoration: none;
+}
+
+.navbar-system .dropdown-menu a:hover {
+    background-color: #233e7b;
+    color: #ffd700;
+}
+
+.navbar-system .dropdown:hover .dropdown-menu {
+    display: block;
+}
+</style>
+
+<nav class="navbar-system">
+    <div class="logo-title">
+        <a href="{% url 'home' %}" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
+            <img src="{% static 'images/mother_baby.png' %}" alt="Logo">
+            <span class="system-title">Maternal Monitoring</span>
+        </a>
+    </div>
+
+    <div class="nav-links">
+        {% if user.is_authenticated %}
+            <!-- Tracker Dropdown -->
+            <div class="dropdown">
+                <button class="dropdown-toggle">Tracker ▾</button>
+                <div class="dropdown-menu">
+                    <a href="{% url 'tracker:pregnancy_list' %}">All Pregnancies</a>
+                    <a href="{% url 'tracker:pregnancy_create' %}">New Pregnancy</a>
+                    <a href="{% url 'tracker:anc_visit_list' %}">ANC Visit List</a>
+                    <a href="{% url 'tracker:anc_visit_create' %}">New ANC Visit</a>
+                    <a href="{% url 'tracker:delivery_list' %}">View Deliveries</a>
+
+
+
+                </div>
+            </div>
+
+            <!-- Other Links -->
+            <a class="nav-link" href="{% url 'accounts:profile' %}">Profile</a>
+            <a class="nav-link" href="{% url 'accounts:logout' %}">Logout</a>
+        {% else %}
+            <a class="nav-link" href="{% url 'accounts:register' %}">Register</a>
+            <a class="nav-link" href="{% url 'accounts:login' %}">Login</a>
+        {% endif %}
+    </div>
+</nav>

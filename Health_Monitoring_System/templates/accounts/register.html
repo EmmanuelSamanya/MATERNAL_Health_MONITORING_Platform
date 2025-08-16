@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+body {
+    background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+    min-height: 100vh;
+}
+.register-card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(42,82,152,0.10);
+    padding: 2.5rem 2rem 2rem 2rem;
+    max-width: 430px;
+    width: 100%;
+    margin: 3.5rem auto 2rem auto;
+    position: relative;
+    z-index: 2;
+}
+.register-card .icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+}
+.register-card .icon img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(42,82,152,0.10);
+    background: #e0eafc;
+    padding: 8px;
+}
+.register-card h2 {
+    color: #2a5298;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+.register-card .welcome {
+    text-align: center;
+    color: #1e3c72;
+    font-size: 1.08rem;
+    margin-bottom: 1.5rem;
+}
+.register-card form label {
+    font-weight: 500;
+    color: #1e3c72;
+}
+.register-card form input, 
+.register-card form select {
+    width: 100%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid #bfc9d9;
+    margin-bottom: 1.1rem;
+    font-size: 1rem;
+    background: #f7fafc;
+    transition: border-color 0.2s;
+}
+.register-card form input:focus, 
+.register-card form select:focus {
+    border-color: #2a5298;
+    outline: none;
+    background: #e0eafc;
+}
+.register-card button[type="submit"] {
+    width: 100%;
+    background: linear-gradient(90deg, #2a5298 0%, #1e3c72 100%);
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 0.7rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 8px rgba(42,82,152,0.10);
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+}
+.register-card button[type="submit"]:hover {
+    background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+}
+.register-card .login-link {
+    text-align: center;
+    margin-top: 1.3rem;
+    font-size: 1.02rem;
+}
+.register-card .login-link a {
+    color: #2a5298;
+    font-weight: 500;
+    text-decoration: underline;
+    transition: color 0.2s;
+}
+.register-card .login-link a:hover {
+    color: #ffd700;
+}
+.register-card button[type="submit"] {
+    cursor: pointer;
+}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Focus the first empty input, or the submit button if all are filled
+    var form = document.querySelector('.register-card form');
+    var inputs = form.querySelectorAll('input, select');
+    var focused = false;
+    for (var i = 0; i < inputs.length; i++) {
+        if (!inputs[i].value) {
+            inputs[i].focus();
+            focused = true;
+            break;
+        }
+    }
+    if (!focused) {
+        var btn = form.querySelector('button[type="submit"]');
+        if (btn) btn.focus();
+    }
+});
+</script>
+<div class="register-card">
+    <div class="icon">
+        <img src="{% static 'images/baby.png' %}" alt="Register Icon">
+    </div>
+    <h2>Register</h2>
+    <div class="welcome">
+        Create your free account and join our maternal health community!
+    </div>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for field in form %}
+            <div>
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <div style="color: #d9534f; font-size: 0.95em;">{{ field.errors|striptags }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit">Register</button>
+    </form>
+    <div class="login-link">
+        Already have an account?
+        <a href="{% url 'accounts:login' %}">Login here</a>
+    </div>
+</div>
+{% endblock %}
